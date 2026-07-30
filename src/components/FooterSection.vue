@@ -1,37 +1,68 @@
 <template>
   <footer class="footer">
-    <p>Мы создали группу для оперативного обмена информацией. Все интересующие вопросы можно задать там)</p>
+    <div class="footer__deco">
+      <span /><span class="footer__gem">◆</span><span />
+    </div>
+    <p class="footer__text">
+      Мы создали группу в Telegram для оперативного обмена информацией.
+      Все вопросы можно задать там.
+    </p>
     <v-btn
-    href="https://t.me/+1J0g3k5j4YQ2YjYy"
-    target="_blank"
-    rel="noopener noreferrer"
-    color="primary"
-    size="small"
-    rounded="pill"
-    >Присоединиться</v-btn>
-    <h4>С любовью, Ильнура & Сократ</h4>
+      href="https://t.me/+5DmoB9xUFI03ZmQy"
+      target="_blank"
+      rel="noopener noreferrer"
+      color="primary"
+      rounded="pill"
+      prepend-icon="mdi-send"
+    >
+      Присоединиться
+    </v-btn>
+    <p class="footer__sign">С любовью, Ильнура &amp; Сократ</p>
   </footer>
 </template>
 
 <style scoped lang="scss">
 .footer {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding: 2rem 1.5rem 3rem;
+  text-align: center;
+  gap: 1.25rem;
+  padding: 4rem 1.5rem 5rem;
   color: var(--text-secondary);
-  font-size: 0.95rem;
 
-  a {
-    color: var(--primary-dark);
-    text-decoration: none;
+  &__deco {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--primary);
+    opacity: 0.45;
+
+    span:not(.footer__gem) {
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: currentColor;
+    }
   }
-}
 
-@media (max-width: 680px) {
-  .footer {
-    flex-direction: column;
-    align-items: flex-start;
+  &__gem {
+    font-size: 0.38rem;
+  }
+
+  &__text {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    max-width: 420px;
+    margin: 0;
+  }
+
+  &__sign {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    margin: 0;
   }
 }
 </style>

@@ -1,200 +1,221 @@
+<script setup>
+import { ref, onMounted } from 'vue'
+
+const phase = ref(0) // 0 = tagline visible, 1 = names typing
+const typedText = ref('')
+const doneTyping = ref(false)
+const fullText = 'Ильнура & Сократ'
+
+onMounted(() => {
+  setTimeout(() => {
+    phase.value = 1
+
+    let i = 0
+    const timer = setInterval(() => {
+      typedText.value = fullText.slice(0, ++i)
+      if (i >= fullText.length) {
+        clearInterval(timer)
+        doneTyping.value = true
+      }
+    }, 85)
+  }, 2700)
+})
+</script>
+
 <template>
   <section class="hero">
-    <div class="hero_bg">
-    <div class="hero__frame">
-      <div class="hero__octagon hero__octagon--1"></div>
-      <div class="hero__octagon hero__octagon--2"></div>
-      <div class="hero__octagon hero__octagon--3"></div>
-      <div class="hero__octagon hero__octagon--4"></div>
-      <div class="hero__octagon hero__octagon--5"></div>
+    <div class="hero__bg" />
 
-      <div class="hero__content">
-        <h1>Ильнура <br>&amp; <br>Сократ</h1>
-        <p class="hero__date">05 сентября 2026</p>
+    <div class="hero__stage">
+      <!-- Phase 1: "this IS love" -->
+      <div class="tagline" :class="{ 'tagline--out': phase >= 1 }">
+        <span class="t-word t-this">this</span>
+        <span class="t-is">IS</span>
+        <span class="t-word t-love">love</span>
       </div>
-    </div>
+
+      <!-- Phase 2: typewriter names -->
+      <Transition name="reveal">
+        <div v-if="phase >= 1" class="names">
+          <div class="names__deco">
+            <span class="names__line" />
+            <span class="names__gem">◆</span>
+            <span class="names__line" />
+          </div>
+
+          <h1 class="names__h1">
+            {{ typedText }}<span v-if="!doneTyping" class="cursor">|</span>
+          </h1>
+
+          <Transition name="fade-up">
+            <p v-if="doneTyping" class="names__date">05 сентября 2026</p>
+          </Transition>
+        </div>
+      </Transition>
     </div>
   </section>
 </template>
 
 <style scoped lang="scss">
-@keyframes hero-grow-in {
-  from {
-    opacity: 0;
-    scale: 0.8;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-  }
+@keyframes t-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 2rem 1.5rem;
   overflow: hidden;
 
-  .hero_bg {
-    background-image: url('../assets/img/leaves.avif');
-    background-size: cover;
-    background-position: center;
-    animation: hero-grow-in 0.9s ease-out 0.55s both;
-  }
-  &__frame {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 50vh;
-    animation: hero-grow-in 0.9s ease-out 0.55s both;
-  }
-
-  &__octagon {
+  &__bg {
     position: absolute;
     inset: 0;
-    z-index: 1;
-    background: transparent;
-    pointer-events: none;
-    opacity: 0;
-    animation: hero-grow-in 0.9s ease-out both;
+    background: url('../assets/img/leaves.avif') center / cover no-repeat;
 
-    &--1 {
-      inset: -0.1rem;
-      border: 2.5px solid #c1d1b2;
-      opacity: 0.45;
-      transform: rotate(0deg);
-      animation-delay: 0.1s;
-    }
-
-    &--2 {
-      inset: clamp(-0.8rem, -3vw, -0.7rem);
-      border: 2.5px solid var(--accent);
-      opacity: 0.35;
-      transform: rotate(6deg);
-      animation-delay: 0.18s;
-    }
-
-    &--3 {
-      inset: clamp(-2.7rem, -4vw, -1rem);
-      border: 2.5px solid #d6b88a;
-      opacity: 0.3;
-      transform: rotate(8deg);
-      animation-delay: 0.26s;
-    }
-
-    &--4 {
-      inset: clamp(-2rem, -3.5vw, -0.8rem);
-      border: 2.5px solid var(--primary);
-      opacity: 0.3;
-      transform: rotate(353deg);
-      animation-delay: 0.34s;
-    }
-
-    &--5 {
-      inset: clamp(-3rem, -4.5vw, -1.1rem);
-      border: 2.5px solid var(--accent);
-      opacity: 0.3;
-      transform: rotate(178deg);
-      animation-delay: 0.42s;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(247, 244, 239, 0.80) 0%,
+        rgba(242, 235, 223, 0.70) 55%,
+        rgba(247, 244, 239, 0.85) 100%
+      );
     }
   }
 
-  &__content {
-    align-self: center;
+  &__stage {
     position: relative;
-    z-index: 2;
-    width: clamp(260px, 82vw, 760px);
-    padding: 1.2rem 2.2rem;
-    border-radius: 2rem;
-    box-sizing: border-box;
-    opacity: 0;
-    animation: hero-grow-in 0.9s ease-out 0.55s both;
-  }
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.5rem;
+    width: 100%;
 
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.8rem, 5vw, 4.2rem);
-    line-height: 1.05;
-    margin: 11.25rem 0 0.8rem;
-    color: var(--primary-dark);
-    opacity: 0;
-    animation: hero-grow-in 0.8s ease-out 0.7s both;
+    > * { grid-area: 1 / 1; }
   }
+}
 
-  .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.35em;
-    font-size: 0.8rem;
+/* ── Tagline phase ── */
+.tagline {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+
+  &--out {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+  }
+}
+
+.t-word {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  opacity: 0;
+  animation: t-in 0.55s ease-out both;
+}
+
+.t-this { animation-delay: 0.3s; }
+.t-love { animation-delay: 1.1s; }
+
+.t-is {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(7rem, 20vw, 13rem);
+  line-height: 0.9;
+  color: var(--primary-dark);
+  opacity: 0;
+  animation: t-in 0.9s ease-out 0.7s both;
+}
+
+/* ── Names / typewriter phase ── */
+.names {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__deco {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
     color: var(--primary);
-    margin-bottom: 0.4rem;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+  }
+
+  &__line {
+    display: block;
+    width: clamp(32px, 6vw, 64px);
+    height: 1px;
+    background: currentColor;
+  }
+
+  &__gem { font-size: 0.38rem; }
+
+  &__h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.1;
+    color: var(--primary-dark);
+    margin: 0;
+    min-height: 1.2em; /* prevent layout jump while typing */
   }
 
   &__date {
-    font-size: 1.1rem;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.75rem, 1.4vw, 0.88rem);
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
     color: var(--text-secondary);
-    margin-bottom: 1.4rem;
-    opacity: 0;
-    animation: hero-grow-in 0.8s ease-out 0.85s both;
+    margin-top: 0.9rem;
   }
+}
 
-  &__button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.9rem 1.25rem;
-    border-radius: 999px;
-    text-decoration: none;
-    background: var(--primary);
-    color: white;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+.cursor {
+  font-weight: 300;
+  color: var(--primary);
+  animation: blink 0.75s step-end infinite;
+}
 
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(109, 122, 101, 0.18);
-    }
-  }
+/* ── Transitions ── */
+.reveal-enter-active {
+  transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+}
+.reveal-enter-from {
+  opacity: 0;
+  transform: translateY(16px);
+}
 
-  @media (max-width: 640px) {
-    padding: 1.5rem 1rem;
+.fade-up-enter-active {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
 
-    &__content {
-      padding: 1rem 1.4rem;
-    }
-
-    &__octagon {
-      border-width: 1.5px;
-    }
-  }
-
-  @media (max-width: 420px) {
-    padding: 1.25rem 0.75rem;
-
-    &__content {
-      width: clamp(240px, 88vw, 480px);
-      padding: 0.9rem 1.1rem;
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 9vw, 2.8rem);
-    }
-
-    &__octagon--4,
-    &__octagon--5 {
-      display: none;
-    }
-
-    &__octagon--2 {
-      inset: -0.5rem;
-    }
-
-    &__octagon--3 {
-      inset: -0.85rem;
-    }
-  }
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .t-is { font-size: clamp(5rem, 24vw, 7.5rem); }
+  .names__h1 { font-size: clamp(2.2rem, 9vw, 3rem); }
 }
 </style>

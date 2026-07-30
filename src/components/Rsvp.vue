@@ -1,43 +1,38 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import { animate } from 'motion'
+import { ref } from 'vue'
+import { useInView } from '../composables/useInView'
+import guests from '../assets/guests.json'
 
-const formRef = ref(null)
+const { el: sectionRef, isVisible } = useInView()
+
+// Pre-fill from URL guest param
+const guestId   = new URLSearchParams(window.location.search).get('id')
+const guestData = guestId ? guests[guestId] : null
+
 const submitted = ref(false)
 const loading = ref(false)
 const showDrinkError = ref(false)
 
 const drinks = [
-  {
-    value: '🍾 Игристое',
-  },
-  {
-    value: '🍺 Пиво',
-  },
-  {
-    value: '🍷 Вино',
-  },
-  {
-    value: '🥃 Крепкий алкоголь',
-  },
-  {
-    value: '🏋️ Я за ЗОЖ и безалкогольные напитки'
-  }
+  { value: 'Игристое',          label: 'Игристое',          icon: 'mdi-glass-flute' },
+  { value: 'Пиво',              label: 'Пиво',              icon: 'mdi-beer-outline' },
+  { value: 'Вино',              label: 'Вино',              icon: 'mdi-glass-wine' },
+  { value: 'Крепкий алкоголь', label: 'Крепкий алкоголь', icon: 'mdi-glass-cocktail' },
+  { value: 'Безалкогольное',   label: 'Я за ЗОЖ',         icon: 'mdi-leaf' },
 ]
 
 const form = ref({
-  name: '',
+  name: guestData?.displayName || '',
   attendance: '',
   drinks: [],
-  wineComment: '',
-  strongComment: '',
-  allergies: '',
-  comment: ''
+  drinkComment: '',
+  comment: '',
 })
 
-const requiredRule = [
-  v => !!v || 'Это поле обязательно'
-]
+const requiredRule = [v => !!v || 'Это поле обязательно']
+
+const needsDrinkComment = () =>
+  form.value.drinks.some(d => ['Вино', 'Крепкий алкоголь'].includes(d))
 
 const submit = async () => {
   showDrinkError.value = false
@@ -49,30 +44,17 @@ const submit = async () => {
 
   loading.value = true
 
-  const drinks = []
-
-
   try {
     const body = new URLSearchParams()
     body.append('entry.1588348215', form.value.name)
     body.append('entry.400723106', form.value.attendance)
-    form.value.drinks.forEach(drink => {
-        body.append('entry.1276549762', drink)
-    })
-        body.append('entry.600676566', form.value.drinkComment || '')
-
-1314860388
-
-        body.append('entry.1314860388', form.value.comment || '')
-
+    form.value.drinks.forEach(d => body.append('entry.1276549762', d))
+    body.append('entry.600676566', form.value.drinkComment || '')
+    body.append('entry.1314860388', form.value.comment || '')
 
     await fetch(
       'https://docs.google.com/forms/d/e/1FAIpQLSd1JVUOxK1TLCPRog5jeQEpx8wmvmaUGY_6BGNLVBY1fTjeUQ/formResponse',
-      {
-        method: 'POST',
-        mode: 'no-cors',
-        body,
-      }
+      { method: 'POST', mode: 'no-cors', body }
     )
 
     submitted.value = true
@@ -83,142 +65,124 @@ const submit = async () => {
     loading.value = false
   }
 }
-onMounted(() => {
-  if (formRef.value) {
-    animate(formRef.value, { opacity: [0, 1], y: [18, 0] }, { duration: 0.8, delay: 0.1, easing: 'ease-out' })
-  }
-})
 </script>
 
 <template>
-    <section class="rsvp">
-        <VCard
-        ref="formRef"
-        max-width="760"
-        rounded="xl"
-        elevation="3"
-        color="rgba(255,255,255,.6)"
-        >
-        <VCardText class="pa-8">
+  <section class="rsvp" ref="sectionRef" :class="{ 'is-visible': isVisible }">
+    <VCard max-width="700" rounded="xl" elevation="0" class="rsvp__card">
+      <VCardText class="pa-8 pa-sm-6">
 
-            <h2 class="text-center mb-8">
-            Мы будем очень рады видеть вас на нашей свадьбе!
-            </h2>
+        <h2 class="rsvp__title text-center mb-2">
+          Мы будем очень рады видеть вас
+        </h2>
+        <p class="rsvp__sub text-center mb-8">
+          Пожалуйста, подтвердите ваше присутствие и расскажите о предпочтениях.
+        </p>
 
-            <h4 class="eyebrow text-center mb-6">
-             Нам бы хотелось знать, сможете ли вы присутствовать и какие напитки предпочитаете.
-            </h4>
+        <VForm v-if="!submitted" @submit.prevent="submit" class="d-flex flex-column ga-5">
 
-            <VForm
-            v-if="!submitted"
-            @submit.prevent="submit"
-            class="d-flex flex-column ga-6"
-            >
-            <VTextField
-                v-model="form.name"
-                label="Имя"
-                placeholder="Ваше имя"
-                variant="outlined"
-                density="comfortable"
-                rounded="lg"
-                :rules="requiredRule"
-            />
+          <VTextField
+            v-model="form.name"
+            label="Имя"
+            placeholder="Ваше имя"
+            variant="outlined"
+            density="comfortable"
+            rounded="lg"
+            :rules="requiredRule"
+          />
 
-            <VSelect
-                v-model="form.attendance"
-                label="Будете присутствовать?"
-                :items="[
-                { title: '💕 Конечно да!', value: '💕 Конечно да!' },
-                { title: 'К сожалению нет', value: 'К сожалению нет' }
-                ]"
-                item-title="title"
-                item-value="value"
-                variant="outlined"
-                density="comfortable"
-                rounded="lg"
-                :rules="requiredRule"
-            />
+          <VSelect
+            v-model="form.attendance"
+            label="Будете присутствовать?"
+            :items="[
+              { title: 'Конечно да!',        value: 'Конечно да!' },
+              { title: 'К сожалению нет',    value: 'К сожалению нет' },
+            ]"
+            item-title="title"
+            item-value="value"
+            variant="outlined"
+            density="comfortable"
+            rounded="lg"
+            :rules="requiredRule"
+          >
+            <template #prepend-inner>
+              <VIcon icon="mdi-heart-outline" size="small" class="mr-1" />
+            </template>
+          </VSelect>
 
-            <div>
-                <div class="text-subtitle-1 mb-3">
-                Какие напитки вы предпочитаете?
-                </div>
+          <div>
+            <p class="rsvp__label mb-3">Какие напитки вы предпочитаете?</p>
 
-                <div class="drinks">
-                    <VCard
-                        v-for="drink in drinks"
-                        :key="drink.value"
-                        variant="outlined"
-                        rounded="lg"
-                        class="pa-3"
-                    >
-                        <VCheckbox
-                        v-model="form.drinks"
-                        :value="drink.value"
-                        :label="drink.value"
-                        hide-details
-                        color="primary"
-                        />
-
-                        <VExpandTransition>
-                            <VTextField
-                                v-if="form.drinks.some(drink =>
-                                ['🍷 Вино', '🥃 Крепкий алкоголь'].includes(drink)
-                                )"
-                                v-model="form.drinkComment"
-                                label="Уточнение"
-                                placeholder="Например: красное сухое, коньяк, джин"
-                                variant="outlined"
-                                density="comfortable"
-                                rounded="lg"
-                                class="mt-4"
-                            />
-                        </VExpandTransition>
-                    </VCard>
-                    <div class="text-error text-caption mt-2" v-if="showDrinkError">
-                    Выберите хотя бы один вариант.
-                    </div>
-                </div>
+            <div class="drinks">
+              <label
+                v-for="drink in drinks"
+                :key="drink.value"
+                class="drink-item"
+                :class="{ 'drink-item--checked': form.drinks.includes(drink.value) }"
+              >
+                <VCheckbox
+                  v-model="form.drinks"
+                  :value="drink.value"
+                  hide-details
+                  color="primary"
+                  density="compact"
+                  class="drink-checkbox"
+                />
+                <VIcon :icon="drink.icon" size="18" class="drink-icon" />
+                <span class="drink-label">{{ drink.label }}</span>
+              </label>
             </div>
 
-            <VTextarea
-                v-model="form.comment"
-                label="Есть ли пожелания?"
-                placeholder="Например, пожелания по рассадке, аллергии или диета"
+            <VExpandTransition>
+              <VTextField
+                v-if="needsDrinkComment()"
+                v-model="form.drinkComment"
+                label="Уточните предпочтения"
+                placeholder="Например: красное сухое, коньяк, джин"
                 variant="outlined"
-                rows="4"
-                auto-grow
+                density="comfortable"
                 rounded="lg"
-            />
+                class="mt-4"
+              />
+            </VExpandTransition>
 
-            <VBtn
-                type="submit"
-                color="primary"
-                size="large"
-                rounded="pill"
-                block
-            >
-                Отправить
-            </VBtn>
-
-            </VForm>
-
-            <div
-            v-else
-            class="text-center py-8"
-            >
-            <h3 class="text-h4 mb-3">
-                Спасибо ❤️
-            </h3>
-
-            <p class="text-body-1">
-                Увидимся на свадьбе!
+            <p v-if="showDrinkError" class="text-error text-caption mt-2">
+              Выберите хотя бы один вариант.
             </p>
-            </div>
+          </div>
 
-        </VCardText>
-        </VCard>
-</section>
+          <VTextarea
+            v-model="form.comment"
+            label="Пожелания"
+            placeholder="Пожелания по рассадке, аллергии или диета"
+            variant="outlined"
+            rows="3"
+            auto-grow
+            rounded="lg"
+          />
+
+          <VBtn
+            type="submit"
+            color="primary"
+            size="large"
+            rounded="pill"
+            block
+            :loading="loading"
+          >
+            Отправить
+          </VBtn>
+
+        </VForm>
+
+        <div v-else class="text-center py-10">
+          <VIcon icon="mdi-heart" color="primary" size="48" class="mb-4" />
+          <h3 class="rsvp__thanks-title mb-2">Спасибо!</h3>
+          <p class="rsvp__sub">Увидимся на свадьбе.</p>
+        </div>
+
+      </VCardText>
+    </VCard>
+  </section>
 </template>
 
 <style scoped lang="scss">
@@ -226,100 +190,94 @@ onMounted(() => {
   min-height: 100vh;
   padding: 7rem 1.5rem 8rem;
   display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 
-  h2 {
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(109, 122, 101, 0.12);
+    backdrop-filter: blur(8px);
+  }
+
+  &__title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 3.2vw, 2.6rem);
-    margin: 0.5rem 0 1.2rem;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
     color: var(--primary-dark);
   }
 
-  .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.35em;
-    font-size: 0.8rem;
-    color: var(--primary);
-    margin-bottom: 0.25rem;
+  &__sub {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
   }
 
-  &__form {
-    display: grid;
-    gap: 1rem;
-
-    label {
-      display: grid;
-      gap: 0.45rem;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 0.9rem 1rem;
-      border: 1px solid rgba(109, 122, 101, 0.22);
-      border-radius: 0.9rem;
-      background: rgba(247, 244, 239, 0.9);
-      color: var(--text);
-      font: inherit;
-      outline: none;
-
-      &:focus {
-        border-color: var(--primary);
-      }
-    }
-
-    button {
-      margin-top: 0.5rem;
-      border: none;
-      padding: 0.9rem 1.3rem;
-      border-radius: 999px;
-      background: var(--primary);
-      color: white;
-      font: inherit;
-      cursor: pointer;
-      transition: transform 0.25s ease;
-
-      &:hover {
-        transform: translateY(-2px);
-      }
-    }
+  &__label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
   }
 
-  &__thanks {
-    padding: 1.2rem 0 0.2rem;
+  &__thanks-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--primary-dark);
+  }
 
-    h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
-      margin-bottom: 0.6rem;
-      color: var(--primary-dark);
-    }
+  @media (max-width: 480px) {
+    padding: 5rem 1rem 6rem;
+
+    :deep(.pa-8) { padding: 1.5rem !important; }
   }
 }
+
 .drinks {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.6rem;
 }
 
-.drink {
-  padding: 1rem 1.25rem;
-  border: 1px solid rgba(109, 122, 101, .16);
-  border-radius: 18px;
-  background: rgba(255,255,255,.65);
-  transition: all .25s ease;
+.drink-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(109, 122, 101, 0.18);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
 
   &:hover {
     border-color: var(--primary);
-    background: rgba(142,155,130,.05);
+    background: rgba(142, 155, 130, 0.04);
   }
 
-  &__comment {
-    margin: .25rem 0 .25rem 2.8rem;
+  &--checked {
+    border-color: var(--primary);
+    background: rgba(142, 155, 130, 0.07);
   }
+}
+
+.drink-checkbox {
+  flex-shrink: 0;
+  :deep(.v-selection-control) { min-height: unset; }
+}
+
+.drink-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.drink-label {
+  font-size: 0.95rem;
+  color: var(--text);
 }
 </style>

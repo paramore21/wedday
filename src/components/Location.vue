@@ -1,24 +1,23 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import { animate } from 'motion'
+import { useInView } from '../composables/useInView'
 
-const locationRef = ref(null)
-
-onMounted(() => {
-  if (locationRef.value) {
-    animate(locationRef.value, { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, delay: 0.15, easing: 'ease-out' })
-  }
-})
+const { el: sectionRef, isVisible } = useInView()
 </script>
 
 <template>
-  <section class="location" ref="locationRef">
+  <section class="location" ref="sectionRef" :class="{ 'is-visible': isVisible }">
     <div class="location__image" />
     <div class="location__content">
       <p class="eyebrow">Локация</p>
       <h2>Ресторан Santini</h2>
-      <p class="location__address">Ташкент, ул. Каранкул, 88</p>
-      <p class="location__address">Сбор гостей в 18:00</p>
+      <p class="location__address">
+        <VIcon icon="mdi-map-marker-outline" size="16" class="mr-1" />
+        Ташкент, ул. Каранкул, 88
+      </p>
+      <p class="location__address">
+        <VIcon icon="mdi-clock-outline" size="16" class="mr-1" />
+        Сбор гостей в 18:00
+      </p>
       <div class="location__actions">
         <a
           class="btn"
@@ -26,6 +25,7 @@ onMounted(() => {
           target="_blank"
           rel="noopener"
         >
+          <VIcon icon="mdi-navigation-variant-outline" size="16" class="mr-2" />
           Построить маршрут
         </a>
         <a
@@ -34,6 +34,7 @@ onMounted(() => {
           target="_blank"
           rel="noopener"
         >
+          <VIcon icon="mdi-car-outline" size="16" class="mr-2" />
           Вызвать такси
         </a>
       </div>
@@ -49,64 +50,75 @@ onMounted(() => {
   gap: 2rem;
   align-items: center;
   padding: 7rem 1.5rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 
   &__image {
     min-height: 420px;
     border-radius: 2rem;
-    background: linear-gradient(135deg, rgba(142, 155, 130, 0.4), rgba(201, 183, 165, 0.1)),
-      url('https://avatars.mds.yandex.net/get-altay/14599414/2a00000198eb0501f88fdbeeb9ed8af582e4/XXXL') center/cover;
-    box-shadow: 0 20px 50px rgba(77, 74, 70, 0.1);
+    background:
+      linear-gradient(135deg, rgba(142, 155, 130, 0.35), rgba(201, 183, 165, 0.08)),
+      url('https://avatars.mds.yandex.net/get-altay/14599414/2a00000198eb0501f88fdbeeb9ed8af582e4/XXXL') center / cover;
+    box-shadow: 0 24px 56px rgba(77, 74, 70, 0.1);
   }
 
   &__content {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     padding: 2rem 0;
+    gap: 0.1rem;
   }
 
   h2 {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(2rem, 3.3vw, 2.8rem);
-    margin: 0.5rem 0 1rem;
+    margin: 0.4rem 0 0.8rem;
     color: var(--primary-dark);
   }
 
   .eyebrow {
     text-transform: uppercase;
-    letter-spacing: 0.35em;
-    font-size: 0.8rem;
+    letter-spacing: 0.38em;
+    font-size: 0.78rem;
     color: var(--primary);
-    margin-bottom: 0.25rem;
   }
 
   &__address {
-    font-size: 1.05rem;
-    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
     color: var(--text-secondary);
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
+    gap: 0.75rem;
+    margin-top: 1rem;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 0.85rem 1.2rem;
+    padding: 0.8rem 1.2rem;
     border-radius: 999px;
     text-decoration: none;
+    font-size: 0.9rem;
     background: var(--primary);
     color: white;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 24px rgba(109, 122, 101, 0.18);
+      box-shadow: 0 14px 24px rgba(109, 122, 101, 0.2);
     }
   }
 
@@ -115,11 +127,20 @@ onMounted(() => {
     color: var(--primary-dark);
     border: 1px solid rgba(109, 122, 101, 0.28);
   }
-}
 
-@media (max-width: 900px) {
-  .location {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 5rem 1.5rem;
+
+    &__image { min-height: 280px; }
+    &__content { align-items: center; text-align: center; }
+    &__address { justify-content: center; }
+  }
+
+  @media (max-width: 480px) {
+    padding: 4rem 1rem;
+    .btn { font-size: 0.85rem; padding: 0.7rem 1rem; }
   }
 }
 </style>

@@ -10,7 +10,7 @@ const { el: usRef, isVisible: usVisible } = useInView()
   <section id="story" class="story">
     <div class="story__card boy" ref="boyRef" :class="{ 'is-visible': boyVisible }">
       <img src="../assets/img/Socrat.jpg" alt="Сократ в детстве" />
-      <div>
+      <div class="story__caption">
         <h3>Сократ</h3>
         <p>Маленький мальчик, который ещё не знал, какое чудо его ждёт.</p>
       </div>
@@ -18,7 +18,7 @@ const { el: usRef, isVisible: usVisible } = useInView()
 
     <div class="story__card girl" ref="girlRef" :class="{ 'is-visible': girlVisible }">
       <img src="../assets/img/girl.jpg" alt="Ильнура в детстве" />
-      <div>
+      <div class="story__caption">
         <h3>Ильнура</h3>
         <p>Маленькая девочка, которая мечтала встретить любовь.</p>
       </div>
@@ -26,7 +26,7 @@ const { el: usRef, isVisible: usVisible } = useInView()
 
     <div class="story__card us" ref="usRef" :class="{ 'is-visible': usVisible }">
       <img src="../assets/img/us-first.jpg" alt="Первая совместная фотография" />
-      <div>
+      <div class="story__caption">
         <h3>А потом мы встретились</h3>
       </div>
     </div>
@@ -37,9 +37,8 @@ const { el: usRef, isVisible: usVisible } = useInView()
 .story {
   display: flex;
   flex-direction: column;
-  gap: 2.75rem;
-  padding: 3.5rem 1.5rem;
-  background-image: url('../assets/lines.svg');
+  gap: 2.5rem;
+  padding: 4rem 1.5rem;
 
   &__card {
     width: min(72vw, 260px);
@@ -50,7 +49,7 @@ const { el: usRef, isVisible: usVisible } = useInView()
 
     &.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
 
     img {
@@ -58,7 +57,24 @@ const { el: usRef, isVisible: usVisible } = useInView()
       height: min(72vw, 260px);
       object-fit: cover;
       border-radius: 1.5rem;
-      box-shadow: 0 16px 44px rgba(77, 74, 70, 0.06);
+      box-shadow: 0 16px 44px rgba(77, 74, 70, 0.08);
+    }
+  }
+
+  &__caption {
+    margin-top: 1rem;
+
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
   }
 
@@ -74,7 +90,7 @@ const { el: usRef, isVisible: usVisible } = useInView()
 
   .us {
     align-self: center;
-    transition-delay: 0.15s;
+    transition-delay: 0.18s;
   }
 
   @media (min-width: 900px) {
@@ -89,29 +105,12 @@ const { el: usRef, isVisible: usVisible } = useInView()
 
     &__card {
       width: 250px;
-
-      img {
-        height: 250px;
-      }
+      img { height: 250px; }
     }
 
-    .boy {
-      grid-column: 1;
-      grid-row: 1;
-      align-self: unset;
-    }
-
-    .girl {
-      grid-column: 3;
-      grid-row: 2;
-      align-self: unset;
-    }
-
-    .us {
-      grid-column: 2;
-      grid-row: 3;
-      align-self: unset;
-    }
+    .boy  { grid-column: 1; grid-row: 1; align-self: unset; }
+    .girl { grid-column: 3; grid-row: 2; align-self: unset; }
+    .us   { grid-column: 2; grid-row: 3; align-self: unset; }
   }
 
   @media (prefers-reduced-motion: reduce) {

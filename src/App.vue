@@ -1,5 +1,6 @@
 <script setup>
 import Hero from './components/Hero.vue'
+import Greeting from './components/Greeting.vue'
 import Story from './components/Story.vue'
 import Location from './components/Location.vue'
 import GuestNotes from './components/GuestNotes.vue'
@@ -11,6 +12,7 @@ import FooterSection from './components/FooterSection.vue'
   <v-app>
     <v-main class="page-shell">
       <Hero />
+      <Greeting />
       <Story />
       <Location />
       <GuestNotes />

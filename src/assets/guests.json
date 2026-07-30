@@ -1,0 +1,1118 @@
+{
+  "G-002": {
+    "id": "G-002",
+    "displayName": "Майя и Александр",
+    "names": [
+      "Майя",
+      "Александр"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Майя, Александр",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-003": {
+    "id": "G-003",
+    "displayName": "Лариса и (муж)",
+    "names": [
+      "Лариса"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Лариса",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-004": {
+    "id": "G-004",
+    "displayName": "Людмилла",
+    "names": [
+      "Людмилла"
+    ],
+    "count": 1,
+    "gender": "f",
+    "greeting": "Дорогая Людмилла",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-005": {
+    "id": "G-005",
+    "displayName": "Диана и (муж) Арина Алиса",
+    "names": [
+      "Диана",
+      "Арина",
+      "Алиса"
+    ],
+    "count": 4,
+    "gender": null,
+    "greeting": "Дорогие Диана, Арина, Алиса",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-006": {
+    "id": "G-006",
+    "displayName": "Папа",
+    "names": [
+      "Папа"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Папа",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-007": {
+    "id": "G-007",
+    "displayName": "Лариса Луиза и Никита",
+    "names": [
+      "Лариса",
+      "Луиза",
+      "Никита"
+    ],
+    "count": 3,
+    "gender": null,
+    "greeting": "Дорогие Лариса, Луиза, Никита",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-008": {
+    "id": "G-008",
+    "displayName": "Эмма Эльза Регина София (дочь)",
+    "names": [
+      "Эмма",
+      "Эльза",
+      "Регина",
+      "София"
+    ],
+    "count": 4,
+    "gender": null,
+    "greeting": "Дорогие Эмма, Эльза, Регина, София",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-010": {
+    "id": "G-010",
+    "displayName": "Беник и Стелла",
+    "names": [
+      "Беник",
+      "Стелла"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Беник, Стелла",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-013": {
+    "id": "G-013",
+    "displayName": "Андрей и (супруга + сын)",
+    "names": [
+      "Андрей"
+    ],
+    "count": 3,
+    "gender": null,
+    "greeting": "Дорогие Андрей",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-014": {
+    "id": "G-014",
+    "displayName": "Рамиля, Ринат, Ильдар и (супруга)",
+    "names": [
+      "Рамиля",
+      "Ринат",
+      "Ильдар"
+    ],
+    "count": 4,
+    "gender": null,
+    "greeting": "Дорогие Рамиля, Ринат, Ильдар",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-015": {
+    "id": "G-015",
+    "displayName": "Наиль и Мила",
+    "names": [
+      "Наиль",
+      "Мила"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Наиль, Мила",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-016": {
+    "id": "G-016",
+    "displayName": "Александр и Анна",
+    "names": [
+      "Александр",
+      "Анна"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Александр, Анна",
+    "hasInvitation": false,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-017": {
+    "id": "G-017",
+    "displayName": "Искандер и Надира",
+    "names": [
+      "Искандер",
+      "Надира"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Искандер, Надира",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-018": {
+    "id": "G-018",
+    "displayName": "Хансли и Алина",
+    "names": [
+      "Хансли",
+      "Алина"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Хансли, Алина",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-019": {
+    "id": "G-019",
+    "displayName": "Фаррух",
+    "names": [
+      "Фаррух"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Фаррух",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-020": {
+    "id": "G-020",
+    "displayName": "Фуркат",
+    "names": [
+      "Фуркат"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Фуркат",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-021": {
+    "id": "G-021",
+    "displayName": "Равшан",
+    "names": [
+      "Равшан"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Равшан",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-022": {
+    "id": "G-022",
+    "displayName": "Расул и супруга",
+    "names": [
+      "Расул"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Расул и супруга",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-023": {
+    "id": "G-023",
+    "displayName": "Ришат",
+    "names": [
+      "Ришат"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Ришат",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-024": {
+    "id": "G-024",
+    "displayName": "Мухиддин",
+    "names": [
+      "Мухиддин"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Мухиддин",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-025": {
+    "id": "G-025",
+    "displayName": "Антон",
+    "names": [
+      "Антон"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Антон",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-026": {
+    "id": "G-026",
+    "displayName": "Марат",
+    "names": [
+      "Марат"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Марат",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-027": {
+    "id": "G-027",
+    "displayName": "Ирвин",
+    "names": [
+      "Ирвин"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Ирвин",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-028": {
+    "id": "G-028",
+    "displayName": "Влад",
+    "names": [
+      "Влад"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Влад",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-029": {
+    "id": "G-029",
+    "displayName": "Александр (дядя Саша)",
+    "names": [
+      "Александр"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Александр",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-030": {
+    "id": "G-030",
+    "displayName": "Джасур и Светлана",
+    "names": [
+      "Джасур",
+      "Светлана"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Джасур, Светлана",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-031": {
+    "id": "G-031",
+    "displayName": "Камиль и Оксана",
+    "names": [
+      "Камиль",
+      "Оксана"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Камиль, Оксана",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-032": {
+    "id": "G-032",
+    "displayName": "Владимир и Анастасия",
+    "names": [
+      "Владимир",
+      "Анастасия"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Владимир, Анастасия",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-033": {
+    "id": "G-033",
+    "displayName": "Юлиан и (сожительница)",
+    "names": [
+      "Юлиан"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Юлиан",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-034": {
+    "id": "G-034",
+    "displayName": "Артем и супруга",
+    "names": [
+      "Артем"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Артем",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-035": {
+    "id": "G-035",
+    "displayName": "Регина",
+    "names": [
+      "Регина"
+    ],
+    "count": 1,
+    "gender": "f",
+    "greeting": "Дорогая Регина",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": "no",
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-037": {
+    "id": "G-037",
+    "displayName": "Альфия апа Акрам Абы",
+    "names": [
+      "Альфия",
+      "Акрам"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Альфия, Акрам",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-038": {
+    "id": "G-038",
+    "displayName": "Шавкат Ильвира, дети",
+    "names": [
+      "Шавкат",
+      "Ильвира"
+    ],
+    "count": 4,
+    "gender": null,
+    "greeting": "Дорогие Шавкат, Ильвира",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-039": {
+    "id": "G-039",
+    "displayName": "Рафкат Юля",
+    "names": [
+      "Рафкат",
+      "Юля"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Рафкат, Юля",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-040": {
+    "id": "G-040",
+    "displayName": "Исхак абы Нафиса Сулейман",
+    "names": [
+      "Исхак",
+      "Нафиса",
+      "Сулейман"
+    ],
+    "count": 3,
+    "gender": null,
+    "greeting": "Дорогие Исхак, Нафиса, Сулейман",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-041": {
+    "id": "G-041",
+    "displayName": "тетя Оля Таня Адрей",
+    "names": [
+      "Оля",
+      "Таня",
+      "Адрей"
+    ],
+    "count": 3,
+    "gender": null,
+    "greeting": "Дорогие Оля, Таня, Адрей",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-042": {
+    "id": "G-042",
+    "displayName": "Раиля Дания Данияр",
+    "names": [
+      "Раиля",
+      "Дания",
+      "Данияр"
+    ],
+    "count": 3,
+    "gender": null,
+    "greeting": "Дорогие Раиля, Дания, Данияр",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-043": {
+    "id": "G-043",
+    "displayName": "Равиль абы тетя Рина",
+    "names": [
+      "Равиль",
+      "Рина"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Равиль, Рина",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-044": {
+    "id": "G-044",
+    "displayName": "Руслан",
+    "names": [
+      "Руслан"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Руслан",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-045": {
+    "id": "G-045",
+    "displayName": "Диана Алиса Миша (?)",
+    "names": [
+      "Диана",
+      "Алиса",
+      "Миша"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Диана, Алиса, Миша",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-046": {
+    "id": "G-046",
+    "displayName": "Зульфия Радик дети",
+    "names": [
+      "Зульфия",
+      "Радик"
+    ],
+    "count": 5,
+    "gender": null,
+    "greeting": "Дорогие Зульфия, Радик",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-047": {
+    "id": "G-047",
+    "displayName": "татачка (Мубаяна)",
+    "names": [
+      "Мубаяна"
+    ],
+    "count": 1,
+    "gender": "f",
+    "greeting": "Дорогая Мубаяна",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-048": {
+    "id": "G-048",
+    "displayName": "Неля апа, муж, Наиль",
+    "names": [
+      "Неля",
+      "Наиль"
+    ],
+    "count": 3,
+    "gender": null,
+    "greeting": "Дорогие Неля, Наиль",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-049": {
+    "id": "G-049",
+    "displayName": "Гуля апа Тимур абы, Ильхам Насиба, Малика Муж",
+    "names": [
+      "Гуля",
+      "Тимур",
+      "Ильхам",
+      "Насиба",
+      "Малика"
+    ],
+    "count": 6,
+    "gender": null,
+    "greeting": "Дорогие Гуля, Тимур, Ильхам, Насиба",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-050": {
+    "id": "G-050",
+    "displayName": "Рая Альбина Ильдар",
+    "names": [
+      "Рая",
+      "Альбина",
+      "Ильдар"
+    ],
+    "count": 3,
+    "gender": null,
+    "greeting": "Дорогие Рая, Альбина, Ильдар",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-051": {
+    "id": "G-051",
+    "displayName": "Альфия Арслан Исмагиль",
+    "names": [
+      "Альфия",
+      "Арслан",
+      "Исмагиль"
+    ],
+    "count": 3,
+    "gender": null,
+    "greeting": "Дорогие Альфия, Арслан, Исмагиль",
+    "hasInvitation": true,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-052": {
+    "id": "G-052",
+    "displayName": "Гузаль Раиф",
+    "names": [
+      "Гузаль",
+      "Раиф"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Гузаль, Раиф",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-053": {
+    "id": "G-053",
+    "displayName": "Алия",
+    "names": [
+      "Алия"
+    ],
+    "count": 1,
+    "gender": "f",
+    "greeting": "Дорогая Алия",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-054": {
+    "id": "G-054",
+    "displayName": "Катя",
+    "names": [
+      "Катя"
+    ],
+    "count": 1,
+    "gender": "f",
+    "greeting": "Дорогая Катя",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-055": {
+    "id": "G-055",
+    "displayName": "Шахноза",
+    "names": [
+      "Шахноза"
+    ],
+    "count": 1,
+    "gender": "f",
+    "greeting": "Дорогая Шахноза",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-056": {
+    "id": "G-056",
+    "displayName": "Камилла Вова",
+    "names": [
+      "Камилла",
+      "Вова"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Камилла, Вова",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-057": {
+    "id": "G-057",
+    "displayName": "Камола Сергей",
+    "names": [
+      "Камола",
+      "Сергей"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Камола, Сергей",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-058": {
+    "id": "G-058",
+    "displayName": "Зарема Саня",
+    "names": [
+      "Зарема",
+      "Саня"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Зарема, Саня",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-059": {
+    "id": "G-059",
+    "displayName": "Аня Даня",
+    "names": [
+      "Аня",
+      "Даня"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Аня, Даня",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-060": {
+    "id": "G-060",
+    "displayName": "Азиз",
+    "names": [
+      "Азиз"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Азиз",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-061": {
+    "id": "G-061",
+    "displayName": "Даня",
+    "names": [
+      "Даня"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Даня",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-062": {
+    "id": "G-062",
+    "displayName": "Вазген",
+    "names": [
+      "Вазген"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Вазген",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-063": {
+    "id": "G-063",
+    "displayName": "Дурдона",
+    "names": [
+      "Дурдона"
+    ],
+    "count": 1,
+    "gender": "f",
+    "greeting": "Дорогая Дурдона",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-064": {
+    "id": "G-064",
+    "displayName": "Анвар Акя",
+    "names": [
+      "Анвар"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Анвар",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-065": {
+    "id": "G-065",
+    "displayName": "Евгения",
+    "names": [
+      "Евгения"
+    ],
+    "count": 1,
+    "gender": "f",
+    "greeting": "Дорогая Евгения",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-066": {
+    "id": "G-066",
+    "displayName": "Джахонгир",
+    "names": [
+      "Джахонгир"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Джахонгир",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-067": {
+    "id": "G-067",
+    "displayName": "Соин",
+    "names": [
+      "Соин"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Соин",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "G-068": {
+    "id": "G-068",
+    "displayName": "Султанов",
+    "names": [
+      "Султанов"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Султанов",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  }
+}
