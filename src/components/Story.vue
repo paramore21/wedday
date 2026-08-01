@@ -130,23 +130,21 @@ function resetTilt(el) {
   .us   { align-self: center;     transition-delay: 0.22s; }
 
   @media (min-width: 900px) {
-    display: grid;
-    grid-template-columns: repeat(3, 250px);
-    grid-template-rows: 350px 450px 400px;
-    gap: 2rem;
-    height: 100vh;
-    padding: 2rem 4rem;
-    align-items: center;
+    flex-direction: row;
     justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    min-height: 100vh;
+    padding: 6rem 4rem;
 
     &__card {
-      width: 250px;
-      img { height: 250px; }
+      width: 230px;
+      img { height: 290px; }
     }
 
-    .boy  { grid-column: 1; grid-row: 1; align-self: unset; }
-    .girl { grid-column: 3; grid-row: 2; align-self: unset; }
-    .us   { grid-column: 2; grid-row: 3; align-self: unset; }
+    .boy  { align-self: flex-start; }
+    .girl { align-self: flex-end;   }
+    .us   { align-self: center;     }
   }
 
   @media (prefers-reduced-motion: reduce) {
