@@ -1,5 +1,6 @@
 <script setup>
 import { useInView } from '../composables/useInView'
+import RevealText from './RevealText.vue'
 
 const { el: sectionRef, isVisible } = useInView()
 </script>
@@ -9,7 +10,7 @@ const { el: sectionRef, isVisible } = useInView()
     <div class="location__image" />
     <div class="location__content">
       <p class="eyebrow">Локация</p>
-      <h2>Ресторан Santini</h2>
+      <RevealText tag="h2" text="Ресторан Santini" />
       <p class="location__address">
         <VIcon icon="mdi-map-marker-outline" size="16" class="mr-1" />
         Ташкент, ул. Каранкул, 88

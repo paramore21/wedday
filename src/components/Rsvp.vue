@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useInView } from '../composables/useInView'
 import guests from '../assets/guests.json'
+import RevealText from './RevealText.vue'
 
 const { el: sectionRef, isVisible } = useInView()
 
@@ -31,6 +32,38 @@ const form = ref({
 })
 
 const requiredRule = [v => !!v || 'Это поле обязательно']
+
+function launchConfetti() {
+  const colors = ['#8E9B82', '#C9B7A5', '#b5945b', '#d4c5a9', '#6E7A65', '#f0e6d3']
+  const count = window.innerWidth < 768 ? 50 : 110
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div')
+      const size = 5 + Math.random() * 8
+      const isCircle = Math.random() > 0.4
+      Object.assign(el.style, {
+        position: 'fixed',
+        top: '-20px',
+        left: Math.random() * window.innerWidth + 'px',
+        width: size + 'px',
+        height: (isCircle ? size : size * 0.35) + 'px',
+        background: colors[Math.floor(Math.random() * colors.length)],
+        borderRadius: isCircle ? '50%' : '2px',
+        pointerEvents: 'none',
+        zIndex: '9999',
+      })
+      document.body.appendChild(el)
+      const duration = 2000 + Math.random() * 2000
+      const drift = (Math.random() - 0.5) * 300
+      const rotation = (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 360)
+      el.animate([
+        { transform: `translateY(0) translateX(0) rotate(0deg)`, opacity: 1 },
+        { transform: `translateY(100vh) translateX(${drift}px) rotate(${rotation}deg)`, opacity: 0 },
+      ], { duration, easing: 'ease-in', fill: 'forwards' })
+      setTimeout(() => el.remove(), duration + 100)
+    }, Math.random() * 900)
+  }
+}
 
 const needsDrinkComment = () =>
   form.value.drinks.some(d => ['Вино', 'Крепкий алкоголь'].includes(d))
@@ -62,6 +95,7 @@ const submit = async () => {
     )
 
     submitted.value = true
+    if (form.value.attendance === 'Конечно да!') launchConfetti()
   } catch (e) {
     console.error(e)
     alert('Не удалось отправить форму.')
@@ -76,9 +110,11 @@ const submit = async () => {
     <VCard max-width="700" rounded="xl" elevation="0" class="rsvp__card">
       <VCardText class="pa-8 pa-sm-6">
 
-        <h2 class="rsvp__title text-center mb-2">
-          Мы будем очень рады видеть вас
-        </h2>
+        <RevealText
+          tag="h2"
+          text="Мы будем очень рады видеть вас"
+          class="rsvp__title text-center mb-2"
+        />
         <p class="rsvp__sub text-center mb-8">
           Пожалуйста, подтвердите ваше присутствие и расскажите о предпочтениях.
         </p>

@@ -1,14 +1,39 @@
 <script setup>
 import { useInView } from '../composables/useInView'
 
-const { el: boyRef, isVisible: boyVisible } = useInView()
+const { el: boyRef,  isVisible: boyVisible  } = useInView()
 const { el: girlRef, isVisible: girlVisible } = useInView()
-const { el: usRef, isVisible: usVisible } = useInView()
+const { el: usRef,   isVisible: usVisible   } = useInView()
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function applyTilt(e, el) {
+  if (reduced || !el) return
+  el.style.transition = 'filter 0.4s ease, clip-path 0.9s cubic-bezier(0.25,0.46,0.45,0.94)'
+  const r = el.getBoundingClientRect()
+  const dx = (e.clientX - r.left - r.width  / 2) / (r.width  / 2)
+  const dy = (e.clientY - r.top  - r.height / 2) / (r.height / 2)
+  el.style.transform = `perspective(700px) rotateY(${dx * 10}deg) rotateX(${-dy * 10}deg) scale(1.04)`
+}
+
+function resetTilt(el) {
+  if (!el) return
+  el.style.transition = 'transform 0.55s ease-out, filter 0.4s ease, clip-path 0.9s cubic-bezier(0.25,0.46,0.45,0.94)'
+  el.style.transform = ''
+  const done = () => { el.style.transition = ''; el.removeEventListener('transitionend', done) }
+  el.addEventListener('transitionend', done)
+}
 </script>
 
 <template>
   <section id="story" class="story">
-    <div class="story__card boy" ref="boyRef" :class="{ 'is-visible': boyVisible }">
+    <div
+      class="story__card boy"
+      ref="boyRef"
+      :class="{ 'is-visible': boyVisible }"
+      @mousemove="e => applyTilt(e, e.currentTarget)"
+      @mouseleave="e => resetTilt(e.currentTarget)"
+    >
       <img src="../assets/img/Socrat.jpg" alt="Сократ в детстве" />
       <div class="story__caption">
         <h3>Сократ</h3>
@@ -16,7 +41,13 @@ const { el: usRef, isVisible: usVisible } = useInView()
       </div>
     </div>
 
-    <div class="story__card girl" ref="girlRef" :class="{ 'is-visible': girlVisible }">
+    <div
+      class="story__card girl"
+      ref="girlRef"
+      :class="{ 'is-visible': girlVisible }"
+      @mousemove="e => applyTilt(e, e.currentTarget)"
+      @mouseleave="e => resetTilt(e.currentTarget)"
+    >
       <img src="../assets/img/girl.JPG" alt="Ильнура в детстве" />
       <div class="story__caption">
         <h3>Ильнура</h3>
@@ -24,7 +55,13 @@ const { el: usRef, isVisible: usVisible } = useInView()
       </div>
     </div>
 
-    <div class="story__card us" ref="usRef" :class="{ 'is-visible': usVisible }">
+    <div
+      class="story__card us"
+      ref="usRef"
+      :class="{ 'is-visible': usVisible }"
+      @mousemove="e => applyTilt(e, e.currentTarget)"
+      @mouseleave="e => resetTilt(e.currentTarget)"
+    >
       <img src="../assets/img/us-first.jpg" alt="Первая совместная фотография" />
       <div class="story__caption">
         <h3>А потом мы встретились</h3>
@@ -43,13 +80,13 @@ const { el: usRef, isVisible: usVisible } = useInView()
   &__card {
     width: min(72vw, 260px);
     text-align: center;
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.4s ease;
+    will-change: transform;
 
     &.is-visible {
-      opacity: 1;
-      transform: none;
+      clip-path: inset(0 0 0% 0);
     }
 
     img {
@@ -58,6 +95,16 @@ const { el: usRef, isVisible: usVisible } = useInView()
       object-fit: cover;
       border-radius: 1.5rem;
       box-shadow: 0 16px 44px rgba(77, 74, 70, 0.08);
+    }
+  }
+
+  /* focus: dim & blur siblings when one card is hovered — desktop only */
+  @media (hover: hover) {
+    &:has(.story__card:hover) .story__card:not(:hover) {
+      filter: blur(2.5px) brightness(0.8);
+      transform: scale(0.97);
+      transition: filter 0.35s ease, transform 0.35s ease,
+                  clip-path 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
   }
 
@@ -78,20 +125,9 @@ const { el: usRef, isVisible: usVisible } = useInView()
     }
   }
 
-  .boy {
-    align-self: flex-start;
-    transition-delay: 0s;
-  }
-
-  .girl {
-    align-self: flex-end;
-    transition-delay: 0.1s;
-  }
-
-  .us {
-    align-self: center;
-    transition-delay: 0.18s;
-  }
+  .boy  { align-self: flex-start; transition-delay: 0s;    }
+  .girl { align-self: flex-end;   transition-delay: 0.12s; }
+  .us   { align-self: center;     transition-delay: 0.22s; }
 
   @media (min-width: 900px) {
     display: grid;
@@ -115,9 +151,8 @@ const { el: usRef, isVisible: usVisible } = useInView()
 
   @media (prefers-reduced-motion: reduce) {
     &__card {
+      clip-path: none;
       transition: none;
-      opacity: 1;
-      transform: none;
     }
   }
 }
