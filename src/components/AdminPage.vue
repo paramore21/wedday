@@ -16,7 +16,7 @@ function guestUrl(id) {
     <h1>Гости</h1>
     <ul>
       <li v-for="g in list" :key="g.id">
-        <a :href="guestUrl(g.id)" target="_blank">
+        <a :href="guestUrl(g.id)" target="_self">
           <span class="name">{{ g.displayName }}</span>
           <span class="count">{{ g.count }} чел.</span>
         </a>

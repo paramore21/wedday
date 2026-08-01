@@ -9,6 +9,7 @@ const { el: sectionRef, isVisible } = useInView()
 const guestId   = new URLSearchParams(window.location.search).get('id')
 const guestData = guestId ? guests[guestId] : null
 
+const formRef = ref(null)
 const submitted = ref(false)
 const loading = ref(false)
 const showDrinkError = ref(false)
@@ -37,6 +38,9 @@ const needsDrinkComment = () =>
 const submit = async () => {
   showDrinkError.value = false
 
+  const { valid } = await formRef.value.validate()
+  if (!valid) return
+
   if (form.value.drinks.length === 0) {
     showDrinkError.value = true
     return
@@ -49,8 +53,8 @@ const submit = async () => {
     body.append('entry.1588348215', form.value.name)
     body.append('entry.400723106', form.value.attendance)
     form.value.drinks.forEach(d => body.append('entry.1276549762', d))
-    body.append('entry.600676566', form.value.drinkComment || '')
-    body.append('entry.1314860388', form.value.comment || '')
+    if (form.value.drinkComment) body.append('entry.600676566', form.value.drinkComment)
+    if (form.value.comment) body.append('entry.1314860388', form.value.comment)
 
     await fetch(
       'https://docs.google.com/forms/d/e/1FAIpQLSd1JVUOxK1TLCPRog5jeQEpx8wmvmaUGY_6BGNLVBY1fTjeUQ/formResponse',
@@ -79,7 +83,7 @@ const submit = async () => {
           Пожалуйста, подтвердите ваше присутствие и расскажите о предпочтениях.
         </p>
 
-        <VForm v-if="!submitted" @submit.prevent="submit" class="d-flex flex-column ga-5">
+        <VForm v-if="!submitted" ref="formRef" @submit.prevent="submit" class="d-flex flex-column ga-5">
 
           <VTextField
             v-model="form.name"

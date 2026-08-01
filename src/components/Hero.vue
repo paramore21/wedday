@@ -30,7 +30,7 @@ onMounted(() => {
       <!-- Phase 1: "this IS love" -->
       <div class="tagline" :class="{ 'tagline--out': phase >= 1 }">
         <span class="t-word t-this">this</span>
-        <span class="t-is">IS</span>
+        <span class="t-is my-5">IS</span>
         <span class="t-word t-love">love</span>
       </div>
 
