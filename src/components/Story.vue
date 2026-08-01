@@ -17,7 +17,7 @@ const { el: usRef, isVisible: usVisible } = useInView()
     </div>
 
     <div class="story__card girl" ref="girlRef" :class="{ 'is-visible': girlVisible }">
-      <img src="../assets/img/girl.jpg" alt="Ильнура в детстве" />
+      <img src="../assets/img/girl.JPG" alt="Ильнура в детстве" />
       <div class="story__caption">
         <h3>Ильнура</h3>
         <p>Маленькая девочка, которая мечтала встретить любовь.</p>
