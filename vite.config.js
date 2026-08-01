@@ -3,7 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
 
 const base = process.env.GITHUB_ACTIONS
-  ? '/wedding-invitation/'
+  ? '/wedday/'
   : '/'
 
 export default defineConfig({
