@@ -1,15 +1,12 @@
 <script setup>
 import { useInView } from '../composables/useInView'
 
-const { el: boyRef,  isVisible: boyVisible  } = useInView()
-const { el: girlRef, isVisible: girlVisible } = useInView()
-const { el: usRef,   isVisible: usVisible   } = useInView()
+const { el: sectionRef, isVisible } = useInView()
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function applyTilt(e, el) {
   if (reduced || !el) return
-  el.style.transition = 'filter 0.4s ease, clip-path 0.9s cubic-bezier(0.25,0.46,0.45,0.94)'
   const r = el.getBoundingClientRect()
   const dx = (e.clientX - r.left - r.width  / 2) / (r.width  / 2)
   const dy = (e.clientY - r.top  - r.height / 2) / (r.height / 2)
@@ -18,7 +15,7 @@ function applyTilt(e, el) {
 
 function resetTilt(el) {
   if (!el) return
-  el.style.transition = 'transform 0.55s ease-out, filter 0.4s ease, clip-path 0.9s cubic-bezier(0.25,0.46,0.45,0.94)'
+  el.style.transition = 'transform 0.55s ease-out, opacity 0.75s ease-out, filter 0.4s ease'
   el.style.transform = ''
   const done = () => { el.style.transition = ''; el.removeEventListener('transitionend', done) }
   el.addEventListener('transitionend', done)
@@ -26,11 +23,10 @@ function resetTilt(el) {
 </script>
 
 <template>
-  <section id="story" class="story">
+  <section id="story" class="story" ref="sectionRef">
     <div
       class="story__card boy"
-      ref="boyRef"
-      :class="{ 'is-visible': boyVisible }"
+      :class="{ 'is-visible': isVisible }"
       @mousemove="e => applyTilt(e, e.currentTarget)"
       @mouseleave="e => resetTilt(e.currentTarget)"
     >
@@ -43,8 +39,7 @@ function resetTilt(el) {
 
     <div
       class="story__card girl"
-      ref="girlRef"
-      :class="{ 'is-visible': girlVisible }"
+      :class="{ 'is-visible': isVisible }"
       @mousemove="e => applyTilt(e, e.currentTarget)"
       @mouseleave="e => resetTilt(e.currentTarget)"
     >
@@ -57,8 +52,7 @@ function resetTilt(el) {
 
     <div
       class="story__card us"
-      ref="usRef"
-      :class="{ 'is-visible': usVisible }"
+      :class="{ 'is-visible': isVisible }"
       @mousemove="e => applyTilt(e, e.currentTarget)"
       @mouseleave="e => resetTilt(e.currentTarget)"
     >
@@ -80,13 +74,14 @@ function resetTilt(el) {
   &__card {
     width: min(72vw, 260px);
     text-align: center;
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                filter 0.4s ease;
-    will-change: transform;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1.1s ease-out, transform 1.1s ease-out, filter 0.4s ease;
+    will-change: transform, opacity;
 
     &.is-visible {
-      clip-path: inset(0 0 0% 0);
+      opacity: 1;
+      transform: none;
     }
 
     img {
@@ -98,13 +93,12 @@ function resetTilt(el) {
     }
   }
 
-  /* focus: dim & blur siblings when one card is hovered — desktop only */
+  /* dim & blur siblings on hover — desktop only */
   @media (hover: hover) {
     &:has(.story__card:hover) .story__card:not(:hover) {
       filter: blur(2.5px) brightness(0.8);
       transform: scale(0.97);
-      transition: filter 0.35s ease, transform 0.35s ease,
-                  clip-path 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transition: filter 0.35s ease, transform 0.35s ease;
     }
   }
 
@@ -126,8 +120,8 @@ function resetTilt(el) {
   }
 
   .boy  { align-self: flex-start; transition-delay: 0s;    }
-  .girl { align-self: flex-end;   transition-delay: 0.12s; }
-  .us   { align-self: center;     transition-delay: 0.22s; }
+  .girl { align-self: flex-end;   transition-delay: 0.18s; }
+  .us   { align-self: center;     transition-delay: 0.36s; }
 
   @media (min-width: 900px) {
     flex-direction: row;
@@ -149,7 +143,8 @@ function resetTilt(el) {
 
   @media (prefers-reduced-motion: reduce) {
     &__card {
-      clip-path: none;
+      opacity: 1;
+      transform: none;
       transition: none;
     }
   }
