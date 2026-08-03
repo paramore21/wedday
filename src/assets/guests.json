@@ -324,13 +324,13 @@
   },
   "fffd202a": {
     "id": "fffd202a",
-    "displayName": "Расул и супруга",
+    "displayName": "Расул и Анастасия",
     "names": [
-      "Расул"
+      "Расул", "Анастасия"
     ],
     "count": 2,
     "gender": null,
-    "greeting": "Дорогие Расул и супруга",
+    "greeting": "Дорогие Расул и Анастасия",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
