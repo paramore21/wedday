@@ -409,13 +409,13 @@
   },
   "fe37673f": {
     "id": "fe37673f",
-    "displayName": "Ирвин",
+    "displayName": "Эрвин",
     "names": [
-      "Ирвин"
+      "Эрвин"
     ],
     "count": 1,
     "gender": "m",
-    "greeting": "Дорогой Ирвин",
+    "greeting": "Дорогой Эрвин",
     "hasInvitation": true,
     "foreign": true,
     "rsvp": null,
@@ -1161,6 +1161,41 @@
     "count": 2,
     "gender": null,
     "greeting": "Дорогие Собир Ака и Дилобар опа",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "ad88368f": {
+    "id": "ad88368f",
+    "displayName": "Владимир и Соня",
+    "names": [
+      "Владимир",
+      "Соня"
+    ],
+    "count": 2,
+    "gender": null,
+    "greeting": "Дорогие Владимир и Соня",
+    "hasInvitation": false,
+    "foreign": true,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+  "ad88368g": {
+    "id": "ad88368g",
+    "displayName": "Эльдор",
+    "names": [
+      "Эльдор"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Эльдор",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
