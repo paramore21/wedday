@@ -485,7 +485,7 @@
     ],
     "count": 2,
     "gender": null,
-    "greeting": "Дорогие Камиль, Оксана",
+    "greeting": "Дорогие Камиль и Оксана",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
@@ -503,7 +503,7 @@
     ],
     "count": 2,
     "gender": null,
-    "greeting": "Дорогие Владимир, Анастасия",
+    "greeting": "Дорогие Владимир и Анастасия",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
@@ -590,7 +590,7 @@
     ],
     "count": 4,
     "gender": null,
-    "greeting": "Дорогие Шавкат, Ильвира, Марьям и Магинур",
+    "greeting": "Дорогие Шавкат, Ильвира, Марьям и Махинур",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
@@ -765,14 +765,15 @@
   },
   "ea23da57": {
     "id": "ea23da57",
-    "displayName": "Неля апа, муж, Наиль",
+    "displayName": "Неля апа, Миша, Наиль",
     "names": [
       "Неля",
-      "Наиль"
+      "Наиль",
+      "Миша"
     ],
     "count": 3,
     "gender": null,
-    "greeting": "Дорогие Неля и Наиль",
+    "greeting": "Дорогие Неля апа, Миша и Наиль",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
@@ -783,7 +784,7 @@
   },
   "aa4807d2": {
     "id": "aa4807d2",
-    "displayName": "Гуля апа Тимур абы, Ильхам Насиба, Малика Муж",
+    "displayName": "Гуля апа Тимур абы, Ильхам Насиба, Малика и Анвар",
     "names": [
       "Гуля",
       "Тимур",
@@ -793,7 +794,7 @@
     ],
     "count": 6,
     "gender": null,
-    "greeting": "Дорогие Гуля апа, Тимур абы, Ильхам, Насиба",
+    "greeting": "Дорогие Гуля апа, Тимур абы, Ильхам, Насиба, Малика и Анвар",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
