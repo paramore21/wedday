@@ -638,7 +638,7 @@
   },
   "bdf078b7": {
     "id": "bdf078b7",
-    "displayName": "тетя Оля Таня Адрей",
+    "displayName": "тетя Оля Таня Андрей",
     "names": [
       "Оля",
       "Таня",
@@ -646,7 +646,7 @@
     ],
     "count": 3,
     "gender": null,
-    "greeting": "Дорогие тетя Оля, Таня и Адрей",
+    "greeting": "Дорогие тетя Оля, Таня и Андрей",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
