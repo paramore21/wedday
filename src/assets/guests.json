@@ -71,15 +71,16 @@
   },
   "e3b8067c": {
     "id": "e3b8067c",
-    "displayName": "Диана и (муж) Арина Алиса",
+    "displayName": "Диана, Ренат, Арина и Алиса",
     "names": [
       "Диана",
+      "Ренат",
       "Арина",
       "Алиса"
     ],
     "count": 4,
     "gender": null,
-    "greeting": "Дорогие Диана, Арина, Алиса",
+    "greeting": "Дорогие Диана, Ренат, Арина и Алиса",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
@@ -548,15 +549,18 @@
   },
   "ae28ef69": {
     "id": "ae28ef69",
-    "displayName": "Регина",
+    "displayName": "Фируза апа, Альбина, Регина и Имона",
     "names": [
-      "Регина"
+      "Фируза",
+      "Альбина",
+      "Регина",
+      "Имона"
     ],
-    "count": 1,
-    "gender": "f",
-    "greeting": "Дорогая Регина",
-    "hasInvitation": true,
-    "foreign": true,
+    "count": 4,
+    "gender": null,
+    "greeting": "Дорогие Фируза апа, Альбина и Имона",
+    "hasInvitation": false,
+    "foreign": false,
     "rsvp": "no",
     "tableNumber": null,
     "seatNotes": "",
@@ -765,15 +769,15 @@
   },
   "ea23da57": {
     "id": "ea23da57",
-    "displayName": "Неля апа, Миша, Наиль",
+    "displayName": "Неля апа, Миннияр, Наиль",
     "names": [
       "Неля",
       "Наиль",
-      "Миша"
+      "Миннияр"
     ],
     "count": 3,
     "gender": null,
-    "greeting": "Дорогие Неля апа, Миша и Наиль",
+    "greeting": "Дорогие Неля апа, Миннияр и Наиль",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
