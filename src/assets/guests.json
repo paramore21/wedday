@@ -1242,5 +1242,22 @@
     "seatNotes": "",
     "dietary": "",
     "notes": ""
+  },
+    "ad88368j": {
+    "id": "ad88368j",
+    "displayName": "Улугбек",
+    "names": [
+      "Улугбек"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Улугбек",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
   }
 }
