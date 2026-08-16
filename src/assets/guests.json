@@ -1259,5 +1259,22 @@
     "seatNotes": "",
     "dietary": "",
     "notes": ""
+  },
+  "ad88368k": {
+    "id": "ad88368k",
+    "displayName": "Андрей",
+    "names": [
+      "Андрей"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Андрей",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
   }
 }
