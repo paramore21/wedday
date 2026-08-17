@@ -238,14 +238,14 @@
   },
   "b97d6ee3": {
     "id": "b97d6ee3",
-    "displayName": "Искандер и Надира",
+    "displayName": "Искандер и Насиба",
     "names": [
       "Искандер",
-      "Надира"
+      "Насиба"
     ],
     "count": 2,
     "gender": null,
-    "greeting": "Дорогие Искандер и Надира",
+    "greeting": "Дорогие Искандер и Насиба",
     "hasInvitation": false,
     "foreign": false,
     "rsvp": null,
