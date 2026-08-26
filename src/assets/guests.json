@@ -1277,5 +1277,39 @@
     "seatNotes": "",
     "dietary": "",
     "notes": ""
+  },
+    "ad88368l": {
+    "id": "ad88368l",
+    "displayName": "Жасур",
+    "names": [
+      "Жасур"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Жасур",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
+  },
+    "ad88368m": {
+    "id": "ad88368m",
+    "displayName": "Бехруз",
+    "names": [
+      "Бехруз"
+    ],
+    "count": 1,
+    "gender": "m",
+    "greeting": "Дорогой Бехруз",
+    "hasInvitation": false,
+    "foreign": false,
+    "rsvp": null,
+    "tableNumber": null,
+    "seatNotes": "",
+    "dietary": "",
+    "notes": ""
   }
 }
