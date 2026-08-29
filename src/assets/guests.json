@@ -1311,5 +1311,22 @@
     "seatNotes": "",
     "dietary": "",
     "notes": ""
+  },
+    "ad88368n": {
+      "id": "ad88368n",
+      "displayName": "Хамза и Розия Дусметовы",
+      "names": [
+        "Хамза", "Роза"
+      ],
+      "count": 2,
+      "gender": null,
+      "greeting": "Дорогие Розия и Хамза Дусметовы",
+      "hasInvitation": false,
+      "foreign": false,
+      "rsvp": null,
+      "tableNumber": null,
+      "seatNotes": "",
+      "dietary": "",
+      "notes": ""
   }
 }
