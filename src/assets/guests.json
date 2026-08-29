@@ -1328,5 +1328,22 @@
       "seatNotes": "",
       "dietary": "",
       "notes": ""
+  },
+   "ad88368o": {
+      "id": "ad88368o",
+      "displayName": "Акмаль",
+      "names": [
+        "Акмаль"
+      ],
+      "count": 1,
+      "gender": "m",
+      "greeting": "Дорогой Акмаль",
+      "hasInvitation": false,
+      "foreign": false,
+      "rsvp": null,
+      "tableNumber": null,
+      "seatNotes": "",
+      "dietary": "",
+      "notes": ""
   }
 }
